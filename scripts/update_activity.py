@@ -73,8 +73,8 @@ def main():
         src = f.read()
 
     if START not in src or END not in src:
-        print("::error::activity markers missing from README.md")
-        return 1
+        print("::warning::activity markers missing from README.md; skipping update")
+        return 0
 
     new = re.sub(
         re.escape(START) + r".*?" + re.escape(END),
